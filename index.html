@@ -155,7 +155,7 @@ dialog form button{font:600 1rem "Source Sans 3",sans-serif;min-height:44px;padd
 <article class="project"><div><h2>Bangkok PM2.5 forecasting</h2>
 <p>Forecasts tomorrow's air pollution at 12 stations. When a sensor fails, readings from nearby stations recover 84% of the lost accuracy.</p>
 <p>With a working sensor, the model beats "tomorrow equals today" by only 4%, which isn't statistically significant. The value is in what happens when things break.</p>
-<p class="role">I did the data work, experiments, models and pipeline. Han Htoo Zaw built the web app.</p>
+<p class="role">I did the data work, machine learning, testing and pipeline. Han Htoo Zaw built and deployed the web app and wrote the report.</p>
 <div class="links"><a href="https://github.com/fedayi67/bangkok-pm25-forecasting">Code and notebooks</a></div></div>
 <div class="fig"><svg viewBox="0 0 520 240" role="img" aria-label="Average error: 5.55 sensor working, 9.47 sensor broken, 6.16 rebuilt from neighbours"><g transform="translate(0,20)"><text y="0">Sensor working</text><rect class="bar" y="10" width="264" height="26" fill="#0d6478"/><text class="n" x="274" y="30">5.55</text><text y="72">Sensor broken</text><rect class="bar b2" y="82" width="450" height="26" fill="#bf4417"/><text class="n" x="460" y="102">9.47</text><text y="144">Rebuilt from neighbours</text><rect class="bar b3" y="154" width="293" height="26" fill="#0d6478"/><text class="n" x="303" y="174">6.16</text></g></svg><p>Average error in µg/m³ on 2,084 forecasts from 2023. Lower is better.</p></div></article>
 
@@ -169,7 +169,7 @@ dialog form button{font:600 1rem "Source Sans 3",sans-serif;min-height:44px;padd
 <article class="project"><div><h2>Flood payout range calculator</h2>
 <p>After a flood, homeowners must plan repairs before knowing what insurance will pay. This app gives a likely range from ten simple questions.</p>
 <p>It learned from 774,990 US claims and was tested only on floods it had never seen. In testing, 50.3% of payouts fell inside the range, against a target of 50%. On unusual floods in 2025 that dropped to 44.2%, so it needs recalibrating each season.</p>
-<p class="role">I did the machine learning in this repository, in a five-person team. Han Htoo Zaw handled deployment.</p>
+<p class="role">I did the machine learning and coding in this repository, in a five-person team. Han Htoo Zaw helped with deployment and the report, Pola Polańska made the presentations, Uthsab Chakma wrote most of the report, and Kan Lin helped with it.</p>
 <div class="links"><a href="https://flood-payout-alpha.duckdns.org">Try the live app</a><a href="https://github.com/fedayi67/flood-payout-range-calculator">Code and notebooks</a></div></div>
 <div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="Example range from 38,600 to 138,600 dollars, middle guess 88,500, limit 250,000"><line x1="0" x2="500" y1="80" y2="80" stroke="#b9c6cb" stroke-width="4"/><rect class="bar" x="77" y="66" width="200" height="28" fill="#0d6478"/><rect class="late" x="175" y="58" width="4" height="44" fill="#17262e"/><text class="n" x="50" y="46">$38,600</text><text class="n" x="250" y="46">$138,600</text><text x="177" y="128" text-anchor="middle">Middle guess $88,500</text><text x="0" y="128">$0</text><text x="500" y="128" text-anchor="end">Policy limit $250,000</text></svg><p>The app's answer for a one-floor house built in 1985 with 12 inches of water inside.</p></div></article>
 
