@@ -103,6 +103,20 @@ footer p{margin-top:14px}
 <div class="links"><a href="https://github.com/fedayi67/ecommerce-customer-analytics">Code and demo app</a></div></div>
 <div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="Hidden basket item found in five tries: model 19.6 percent, best sellers 2.1 percent"><g transform="translate(0,20)"><text y="0">My model</text><rect y="10" width="392" height="26" fill="#0d6478"/><text class="n" x="402" y="30">19.6%</text><text y="72">Suggesting best sellers</text><rect y="82" width="42" height="26" fill="#6b7d86"/><text class="n" x="52" y="102">2.1%</text></g></svg><p>How often a hidden basket item was guessed in five tries, on 3,000 later orders.</p></div></article>
 
+<article class="project"><div><h2>Sorting product photos, and asking for help</h2>
+<p>The model sorts the photos it is sure about and sends the rest to a person. On 10,000 new photos it sorted 85% by itself, and 97.3% of those were right.</p>
+<p>I aimed for 98%, so a real shop should set it a little stricter. Shirts are the hardest: only 74% are recognised.</p>
+<p class="role">New code on public data, based on photo sorting work I did for an e-commerce company.</p>
+<div class="links"><a href="https://github.com/fedayi67/product-image-classifier">Code and demo app</a></div></div>
+<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="Photos sorted automatically were 97.3 percent correct. For photos sent to a person, the model's guess would have been 65.4 percent correct"><g transform="translate(0,20)"><text y="0">Photos it was sure about</text><rect y="10" width="409" height="26" fill="#0d6478"/><text class="n" x="419" y="30">97.3%</text><text y="72">Photos it sent to a person</text><rect y="82" width="275" height="26" fill="#6b7d86"/><text class="n" x="285" y="102">65.4%</text></g></svg><p>How often the model's guess was right. It is right to ask about the second group.</p></div></article>
+
+<article class="project"><div><h2>Ask a shop's data a question</h2>
+<p>Type "top 5 products in Germany in November" and get the answer with the SQL behind it. If the assistant doesn't understand a word, it says so instead of guessing.</p>
+<p>My first version gave 9 wrong answers to 29 test questions, so I redesigned it. The new one gave none on 33 fresh questions, though it declined 6 it should have answered.</p>
+<p class="role">New code on public data, based on a database chatbot I worked on for an e-commerce company.</p>
+<div class="links"><a href="https://github.com/fedayi67/shop-data-assistant">Code and demo app</a></div></div>
+<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="33 new questions: 17 answered correctly, 10 rightly declined, 6 missed, none answered wrongly"><g transform="translate(0,45)"><rect width="258" height="34" fill="#0d6478"/><rect x="260" width="150" height="34" fill="#7fb0bb"/><rect x="412" width="92" height="34" fill="#6b7d86"/><text class="n" x="0" y="-10">17</text><text class="n" x="260" y="-10">10</text><text class="n" x="412" y="-10">6</text><text y="58">Correct answers</text><text x="260" y="58">Rightly declined</text><text x="412" y="58">Missed</text></g></svg><p>Results on 33 questions written after the redesign. None got a wrong answer.</p></div></article>
+
 <article class="project"><div><h2>Do price signals cut electricity use?</h2>
 <p>A study of about 5,500 London homes. Homes used 6.2% less when prices were high, but that was below what our example scenario needed to pay for itself. We advised against a full rollout.</p>
 <p class="role">My part of a six-person project: finding price events, matching them to normal days, and the regression shown here.</p>
