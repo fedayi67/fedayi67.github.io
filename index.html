@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmad Jawid Fedayi, machine learning engineer</title>
-<meta name="description" content="Machine learning projects by Ahmad Jawid Fedayi: air pollution, flood insurance, online shopping, electricity pricing and car prices.">
+<meta name="description" content="Machine learning projects by Ahmad Jawid Fedayi: air pollution, supermarket pricing, flood insurance, customer reviews, online shopping and Power BI dashboards.">
+<script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("motion")</script>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3.woff2) format("woff2");font-weight:200 900;font-display:swap}
@@ -61,61 +62,162 @@ footer .wrap{padding-top:48px;padding-bottom:52px}
 footer a{color:#fff}
 footer h2{color:#fff}
 footer p{margin-top:14px}
+.top{position:relative;z-index:5}
+.top header{position:relative}
+.sky{position:relative;overflow:clip;background:linear-gradient(#dbe6ea,var(--haze) 70%)}
+.sky::before{content:"";position:absolute;inset:0;background:linear-gradient(#d9a183,#e6d3c6 60%,transparent);opacity:var(--smog,0);transition:opacity .5s linear}
+#haze{position:absolute;inset:0;width:100%;height:100%}
+.sky>.wrap{position:relative}
+.hero .lead{color:#2f414a}
+.station{box-shadow:0 24px 60px -34px #17262e80}
+.chart{touch-action:pan-y;cursor:crosshair}
+.chart .tag{font:700 16px Archivo,sans-serif;fill:var(--ink)}
+.modes button{transition:background .2s,color .2s}
+.modes button:hover{background:#17262e14}
+.modes button[aria-pressed=true]:hover{background:var(--ink)}
+.fig .modes{margin-bottom:22px}
+nav a,.links a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .3s}
+nav a:hover,.links a:hover{background-size:100% 2px;animation:under .45s ease}
+@keyframes under{from{background-size:0 2px}}
+.prices text{font-size:15px}
+.prices .move{font-weight:700;fill:var(--ink)}
+.prices .dot,.prices .trail,.prices .new{transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .4s}
+.prices .trail{transform-box:fill-box}
+.dots{display:grid;grid-template-columns:repeat(20,1fr);gap:clamp(3px,.6vw,7px)}
+.dots i{aspect-ratio:1;border-radius:50%;background:#cdd7db;transition:background .35s,transform .35s;transition-delay:calc(var(--i)*7ms)}
+.dots i.on{background:var(--ember)}
+.count{font:700 1.5rem Archivo,sans-serif;color:var(--ink)}
+.boards{background:var(--ink);color:#dfe7ea;padding:clamp(52px,7vw,92px) 0;overflow:clip}
+.boards h2{color:#fff}
+.boards a{color:#fff}
+.boards-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:14px clamp(28px,5vw,72px)}
+.boards-top p+p{margin-top:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(18px,2.6vw,34px);margin-top:clamp(30px,4vw,50px);perspective:1400px}
+.board{margin-top:clamp(28px,4vw,44px)}
+.board+.board{margin-top:clamp(48px,6vw,80px);padding-top:clamp(36px,5vw,60px);border-top:1px solid #3a4c55}
+.board h3{color:#fff;font-size:clamp(1.3rem,2vw,1.6rem)}
+.pair figure{margin:0}
+.pair button{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;transition:transform .35s ease}
+.pair button:hover{transform:translateY(-6px)}
+.pair button:focus-visible{outline-color:#fff}
+.pair img,dialog img{display:block;width:100%;height:auto;border-radius:6px}
+.pair img{box-shadow:0 22px 50px -18px #000c}
+.pair figcaption{margin-top:12px;color:#b5c4ca;font-size:1rem}
+.note{margin-top:26px;color:#b5c4ca;font-size:1rem}
+dialog{border:0;padding:0;background:none;max-width:min(96vw,1500px);width:96vw;max-height:96vh;overflow:auto}
+dialog::backdrop{background:#0b1418e6}
+dialog form{position:sticky;top:0;left:0;display:flex;justify-content:flex-end;padding-bottom:8px}
+dialog form button{font:600 1rem "Source Sans 3",sans-serif;min-height:44px;padding:8px 18px;border:0;background:#fff;color:var(--ink);cursor:pointer}
+#projects,#dashboards,#about,#contact{scroll-margin-top:72px}
+.motion .bar{transform-box:fill-box;transform-origin:left;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.motion .in .bar{transform:none}
+.motion .bar.b2{transition-delay:.15s}.motion .bar.b3{transition-delay:.3s}
+.motion .late{opacity:0;transition:opacity .6s .8s}
+.motion .in .late{opacity:1}
+.motion .est{transition:transform 1s cubic-bezier(.2,.8,.2,1);transform:translateX(var(--back))}
+.motion .in .est{transform:none}
+.motion .step{fill:#b9c6cb;transition:fill .3s;transition-delay:calc(var(--i)*.45s)}
+.motion .in .step{fill:#0d6478}
+.motion .pipe{stroke-dasharray:420;stroke-dashoffset:420;transition:stroke-dashoffset 1.4s linear}
+.motion .in .pipe{stroke-dashoffset:0}
+.motion .pair figure{transition:transform 1s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
+.motion .pair figure:not(.in){transform:translateY(46px) rotateX(16deg)}
+.motion .pair figure+figure{transition-delay:.12s}
+.motion .project>div:first-child{transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.motion .project>div:first-child:not(.in){transform:translateY(26px)}
+@media(min-width:821px){.top{position:sticky;top:0;background:#e6eceef2;border-bottom:1px solid #b9c6cb}.top header{padding:16px 0}
+@supports(animation-timeline:scroll()){.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--ember);transform-origin:left;animation:read linear both;animation-timeline:scroll(root)}}}
+@keyframes read{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:820px){.boards-top,.pair{grid-template-columns:1fr}.chart .tag{font-size:30px}.prices text{font-size:17px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 @media(max-width:820px){.project,.more{grid-template-columns:1fr}.chart text{font-size:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-<div class="wrap">
+<div class="top"><div class="wrap">
 <header><strong>Ahmad Jawid Fedayi</strong>
-<nav aria-label="Main"><a href="#projects">Projects</a><a href="#about">About</a><a href="https://github.com/fedayi67">GitHub</a><a href="https://www.linkedin.com/in/ajf67/">LinkedIn</a><a href="#contact">Contact</a></nav></header>
-</div>
+<nav aria-label="Main"><a href="#projects">Projects</a><a href="#dashboards">Dashboards</a><a href="#about">About</a><a href="https://github.com/fedayi67">GitHub</a><a href="https://www.linkedin.com/in/ajf67/">LinkedIn</a><a href="#contact">Contact</a></nav></header>
+</div></div>
 <main>
+<div class="sky"><canvas id="haze" aria-hidden="true"></canvas>
 <div class="wrap hero">
 <h1>I build machine learning models and check that they hold up.</h1>
 <p class="lead">Machine learning engineer and data science instructor in Bangkok. Try breaking one of my models below: turn off a pollution sensor and see what happens to the forecast.</p>
 <section class="station" aria-labelledby="st">
-<div class="station-top"><div><h2 id="st">Tomorrow's PM2.5 in Khlong Chan, Bangkok</h2><p>Real test data, January to March 2023, in µg/m³</p></div>
+<div class="station-top"><div><h2 id="st">Tomorrow's PM2.5 in Khlong Chan, Bangkok</h2><p>Real test data, January to March 2023, in µg/m³. Move along the chart to see the air on each day.</p></div>
 <div class="modes" role="group" aria-label="Sensor state"><button aria-pressed="true" data-m="2">Sensor working</button><button aria-pressed="false" data-m="3">Break the sensor</button><button aria-pressed="false" data-m="4">Rebuild it from neighbours</button></div></div>
 <svg class="chart" id="chart" viewBox="0 0 1000 330" role="img" aria-label="Line chart of measured and forecast PM2.5"></svg>
 <div class="readout" aria-live="polite"><span class="key"><i></i>Measured</span><span class="key"><i class="f"></i>Forecast the day before</span><span><b id="err">5.55</b> average error, all 12 stations</span><span id="say"></span></div>
 </section>
-</div>
+</div></div>
 <section class="work" id="projects"><div class="wrap">
 <article class="project"><div><h2>Bangkok PM2.5 forecasting</h2>
 <p>Forecasts tomorrow's air pollution at 12 stations. When a sensor fails, readings from nearby stations recover 84% of the lost accuracy.</p>
 <p>With a working sensor, the model beats "tomorrow equals today" by only 4%, which isn't statistically significant. The value is in what happens when things break.</p>
 <p class="role">I did the data work, experiments, models and pipeline. Han Htoo Zaw built the web app.</p>
 <div class="links"><a href="https://github.com/fedayi67/bangkok-pm25-forecasting">Code and notebooks</a></div></div>
-<div class="fig"><svg viewBox="0 0 520 240" role="img" aria-label="Average error: 5.55 sensor working, 9.47 sensor broken, 6.16 rebuilt from neighbours"><g transform="translate(0,20)"><text y="0">Sensor working</text><rect y="10" width="264" height="26" fill="#0d6478"/><text class="n" x="274" y="30">5.55</text><text y="72">Sensor broken</text><rect y="82" width="450" height="26" fill="#bf4417"/><text class="n" x="460" y="102">9.47</text><text y="144">Rebuilt from neighbours</text><rect y="154" width="293" height="26" fill="#0d6478"/><text class="n" x="303" y="174">6.16</text></g></svg><p>Average error in µg/m³ on 2,084 forecasts from 2023. Lower is better.</p></div></article>
+<div class="fig"><svg viewBox="0 0 520 240" role="img" aria-label="Average error: 5.55 sensor working, 9.47 sensor broken, 6.16 rebuilt from neighbours"><g transform="translate(0,20)"><text y="0">Sensor working</text><rect class="bar" y="10" width="264" height="26" fill="#0d6478"/><text class="n" x="274" y="30">5.55</text><text y="72">Sensor broken</text><rect class="bar b2" y="82" width="450" height="26" fill="#bf4417"/><text class="n" x="460" y="102">9.47</text><text y="144">Rebuilt from neighbours</text><rect class="bar b3" y="154" width="293" height="26" fill="#0d6478"/><text class="n" x="303" y="174">6.16</text></g></svg><p>Average error in µg/m³ on 2,084 forecasts from 2023. Lower is better.</p></div></article>
+
+<article class="project"><div><h2>Which supermarket prices should change?</h2>
+<p>The model learned from 106,139 weekly sales records of 11 orange juices in 83 stores. It suggests changing three prices and leaving eight alone, because the evidence for those isn't clear or there is little to gain.</p>
+<p>The plan should raise weekly juice profit by 2.4% (likely range 1.7% to 3.0%) without making the usual basket dearer. That is a model estimate, so a shop should test it in a few stores first.</p>
+<p class="role">New code on public data, based on a price optimization project my team did for an e-commerce company.</p>
+<div class="links"><a href="https://fedayi67.github.io/supermarket-price-optimizer/">Try the price simulator</a><a href="https://github.com/fedayi67/supermarket-price-optimizer">Code and results</a></div></div>
+<div class="fig"><div class="modes" role="group" aria-label="Prices shown"><button aria-pressed="false" data-p="0">Prices today</button><button aria-pressed="true" data-p="1">Suggested prices</button></div><svg class="prices" id="prices" viewBox="0 0 520 390" role="img" aria-label="Suggested changes: Dominick's 128 oz from $3.41 to $3.76, Florida Gold from $1.85 to $2.03, Dominick's 64 oz from $1.78 to $1.60. The other eight prices stay the same."></svg><p>Price per bottle and suggested change. No price may move by more than 10%.</p></div></article>
 
 <article class="project"><div><h2>Flood payout range calculator</h2>
 <p>After a flood, homeowners must plan repairs before knowing what insurance will pay. This app gives a likely range from ten simple questions.</p>
 <p>It learned from 774,990 US claims and was tested only on floods it had never seen. In testing, 50.3% of payouts fell inside the range, against a target of 50%. On unusual floods in 2025 that dropped to 44.2%, so it needs recalibrating each season.</p>
 <p class="role">I did the machine learning in this repository, in a five-person team. Han Htoo Zaw handled deployment.</p>
 <div class="links"><a href="https://flood-payout-alpha.duckdns.org">Try the live app</a><a href="https://github.com/fedayi67/flood-payout-range-calculator">Code and notebooks</a></div></div>
-<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="Example range from 38,600 to 138,600 dollars, middle guess 88,500, limit 250,000"><line x1="0" x2="500" y1="80" y2="80" stroke="#b9c6cb" stroke-width="4"/><rect x="77" y="66" width="200" height="28" fill="#0d6478"/><rect x="175" y="58" width="4" height="44" fill="#17262e"/><text class="n" x="50" y="46">$38,600</text><text class="n" x="250" y="46">$138,600</text><text x="177" y="128" text-anchor="middle">Middle guess $88,500</text><text x="0" y="128">$0</text><text x="500" y="128" text-anchor="end">Policy limit $250,000</text></svg><p>The app's answer for a one-floor house built in 1985 with 12 inches of water inside.</p></div></article>
+<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="Example range from 38,600 to 138,600 dollars, middle guess 88,500, limit 250,000"><line x1="0" x2="500" y1="80" y2="80" stroke="#b9c6cb" stroke-width="4"/><rect class="bar" x="77" y="66" width="200" height="28" fill="#0d6478"/><rect class="late" x="175" y="58" width="4" height="44" fill="#17262e"/><text class="n" x="50" y="46">$38,600</text><text class="n" x="250" y="46">$138,600</text><text x="177" y="128" text-anchor="middle">Middle guess $88,500</text><text x="0" y="128">$0</text><text x="500" y="128" text-anchor="end">Policy limit $250,000</text></svg><p>The app's answer for a one-floor house built in 1985 with 12 inches of water inside.</p></div></article>
 
+<article class="project"><div><h2>Finding the unhappy customers in reviews</h2>
+<p>Most online reviews are happy, so complaints are easy to miss. This model finds 87% of the negative ones, on products it had never seen. A ready-made sentiment tool, VADER, finds 26%.</p>
+<p>About 73% of the reviews it flags really are negative. It also shows what went wrong: an unflattering shape and poor quality set unhappy customers apart, more than size does.</p>
+<p class="role">New code on public clothing reviews, based on a sentiment project my team did for an e-commerce company.</p></div>
+<div class="fig"><div class="modes" role="group" aria-label="Tool shown"><button aria-pressed="true" data-r="87">My model</button><button aria-pressed="false" data-r="26">Ready-made tool</button></div><div class="dots" id="dots" aria-hidden="true"></div><p aria-live="polite"><span class="count" id="found">87</span> of every 100 negative reviews found. Tested on 3,963 reviews, 475 of them negative.</p></div></article>
+</div></section>
+<section class="boards" id="dashboards" aria-labelledby="bi"><div class="wrap">
+<h2 id="bi">Power BI dashboards</h2>
+<article class="board"><div class="boards-top"><h3>Global Superstore report</h3>
+<div><p>A report on 51,290 order lines from 165 countries, with linked pages for products, customers and regions. Sales reached $4.30M in 2015, up 26% in a year. Tables were the only product group that lost money.</p>
+<p>Built on a public sample dataset. <a href="https://github.com/fedayi67/Global-Superstore-Report-Power-BI">Get the Power BI file</a></p></div></div>
+<div class="pair">
+<figure><button type="button" aria-label="Enlarge: Products: what sells and what makes money"><img src="images/power-bi-superstore-products.webp" width="2400" height="1350" loading="lazy" alt="Product page: 2015 sales of $4.30M, profit of $504K, sales by category and sub-category, and the ten most profitable products"></button><figcaption>Products: what sells and what makes money</figcaption></figure>
+<figure><button type="button" aria-label="Enlarge: Regions: where sales and profit come from"><img src="images/power-bi-superstore-regions.webp" width="2400" height="1350" loading="lazy" alt="Region page: world map of sales by region and category, profit flows between categories and markets, and sales by region"></button><figcaption>Regions: where sales and profit come from</figcaption></figure>
+</div></article>
+<article class="board"><div class="boards-top"><h3>Top sellers on Amazon Canada</h3>
+<div><p>A report on 61,032 listings from 12 large sellers. On listings that didn't qualify for the buy box, the main "Add to cart" offer, it was empty about half of the time. On the others it was empty 10% of the time.</p>
+<p>A team project for an e-commerce company, using Amazon listing data from Keepa.</p></div></div>
+<div class="pair">
+<figure><button type="button" aria-label="Enlarge: Overview: who sells what, and how well it ranks"><img src="images/power-bi-amazon-overview.webp" width="2400" height="1350" loading="lazy" alt="Overview page: 61,032 listings from 12 sellers, by category, Amazon availability and seller, with average sales rank"></button><figcaption>Overview: who sells what, and how well it ranks</figcaption></figure>
+<figure><button type="button" aria-label="Enlarge: Stock: how often the buy box is empty"><img src="images/power-bi-amazon-stock.webp" width="2400" height="1350" loading="lazy" alt="Stock page: how often the buy box was empty over 90 days, by seller, category and buy box status"></button><figcaption>Stock: how often the buy box is empty</figcaption></figure>
+</div></article>
+<p class="note">Pictures redrawn from the Power BI files for the web, with the same data.</p>
+</div></section>
+<section class="work"><div class="wrap">
 <article class="project"><div><h2>What an online shop can learn from its orders</h2>
 <p>Three models on 522,568 real sales lines: what customers buy together, how much stock to hold and who comes back.</p>
 <p>Recommendations are the clear win, about nine times better than suggesting best sellers. Weekly demand is harder: the model barely beats an average, but its stock levels covered 91% of weeks.</p>
 <p class="role">New code on public data, based on the kind of work I did for e-commerce companies.</p>
 <div class="links"><a href="https://github.com/fedayi67/ecommerce-customer-analytics">Code and demo app</a></div></div>
-<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="Hidden basket item found in five tries: model 19.6 percent, best sellers 2.1 percent"><g transform="translate(0,20)"><text y="0">My model</text><rect y="10" width="392" height="26" fill="#0d6478"/><text class="n" x="402" y="30">19.6%</text><text y="72">Suggesting best sellers</text><rect y="82" width="42" height="26" fill="#6b7d86"/><text class="n" x="52" y="102">2.1%</text></g></svg><p>How often a hidden basket item was guessed in five tries, on 3,000 later orders.</p></div></article>
+<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="Hidden basket item found in five tries: model 19.6 percent, best sellers 2.1 percent"><g transform="translate(0,20)"><text y="0">My model</text><rect class="bar" y="10" width="392" height="26" fill="#0d6478"/><text class="n" x="402" y="30">19.6%</text><text y="72">Suggesting best sellers</text><rect class="bar b2" y="82" width="42" height="26" fill="#6b7d86"/><text class="n" x="52" y="102">2.1%</text></g></svg><p>How often a hidden basket item was guessed in five tries, on 3,000 later orders.</p></div></article>
 
 <article class="project"><div><h2>Sorting product photos, and asking for help</h2>
 <p>The model sorts the photos it is sure about and sends the rest to a person. On 10,000 new photos it sorted 85% by itself, and 97.3% of those were right.</p>
 <p>I aimed for 98%, so a real shop should set it a little stricter. Shirts are the hardest: only 74% are recognised.</p>
 <p class="role">New code on public data, based on photo sorting work I did for an e-commerce company.</p>
 <div class="links"><a href="https://github.com/fedayi67/product-image-classifier">Code and demo app</a></div></div>
-<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="Photos sorted automatically were 97.3 percent correct. For photos sent to a person, the model's guess would have been 65.4 percent correct"><g transform="translate(0,20)"><text y="0">Photos it was sure about</text><rect y="10" width="409" height="26" fill="#0d6478"/><text class="n" x="419" y="30">97.3%</text><text y="72">Photos it sent to a person</text><rect y="82" width="275" height="26" fill="#6b7d86"/><text class="n" x="285" y="102">65.4%</text></g></svg><p>How often the model's guess was right. It is right to ask about the second group.</p></div></article>
+<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="Photos sorted automatically were 97.3 percent correct. For photos sent to a person, the model's guess would have been 65.4 percent correct"><g transform="translate(0,20)"><text y="0">Photos it was sure about</text><rect class="bar" y="10" width="409" height="26" fill="#0d6478"/><text class="n" x="419" y="30">97.3%</text><text y="72">Photos it sent to a person</text><rect class="bar b2" y="82" width="275" height="26" fill="#6b7d86"/><text class="n" x="285" y="102">65.4%</text></g></svg><p>How often the model's guess was right. It is right to ask about the second group.</p></div></article>
 
 <article class="project"><div><h2>Ask a shop's data a question</h2>
 <p>Type "top 5 products in Germany in November" and get the answer with the SQL behind it. If the assistant doesn't understand a word, it says so instead of guessing.</p>
 <p>My first version gave 9 wrong answers to 29 test questions, so I redesigned it. The new one gave none on 33 fresh questions, though it declined 6 it should have answered.</p>
 <p class="role">New code on public data, based on a database chatbot I worked on for an e-commerce company.</p>
 <div class="links"><a href="https://github.com/fedayi67/shop-data-assistant">Code and demo app</a></div></div>
-<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="33 new questions: 17 answered correctly, 10 rightly declined, 6 missed, none answered wrongly"><g transform="translate(0,45)"><rect width="258" height="34" fill="#0d6478"/><rect x="260" width="150" height="34" fill="#7fb0bb"/><rect x="412" width="92" height="34" fill="#6b7d86"/><text class="n" x="0" y="-10">17</text><text class="n" x="260" y="-10">10</text><text class="n" x="412" y="-10">6</text><text y="58">Correct answers</text><text x="260" y="58">Rightly declined</text><text x="412" y="58">Missed</text></g></svg><p>Results on 33 questions written after the redesign. None got a wrong answer.</p></div></article>
+<div class="fig"><svg viewBox="0 0 520 170" role="img" aria-label="33 new questions: 17 answered correctly, 10 rightly declined, 6 missed, none answered wrongly"><g transform="translate(0,45)"><rect class="bar" width="258" height="34" fill="#0d6478"/><rect class="bar b2" x="260" width="150" height="34" fill="#7fb0bb"/><rect class="bar b3" x="412" width="92" height="34" fill="#6b7d86"/><text class="n" x="0" y="-10">17</text><text class="n" x="260" y="-10">10</text><text class="n" x="412" y="-10">6</text><text y="58">Correct answers</text><text x="260" y="58">Rightly declined</text><text x="412" y="58">Missed</text></g></svg><p>Results on 33 questions written after the redesign. None got a wrong answer.</p></div></article>
 
 <article class="project"><div><h2>Do price signals cut electricity use?</h2>
 <p>A study of about 5,500 London homes. Homes used 6.2% less when prices were high, but that was below what our example scenario needed to pay for itself. We advised against a full rollout.</p>
@@ -128,13 +230,13 @@ footer p{margin-top:14px}
 <p>Each code change was tested, packaged with Docker and deployed to a university server automatically.</p>
 <p class="role">Individual coursework.</p>
 <div class="links"><a href="https://github.com/fedayi67/car-price-prediction">Code and apps</a></div></div>
-<div class="fig"><svg viewBox="0 0 520 130" role="img" aria-label="Pipeline: push code, run tests, build Docker image, deploy"><g fill="none" stroke="#17262e" stroke-width="2"><path d="M50 40H470"/></g><g fill="#0d6478"><circle cx="50" cy="40" r="13"/><circle cx="190" cy="40" r="13"/><circle cx="330" cy="40" r="13"/><circle cx="470" cy="40" r="13"/></g><g text-anchor="middle"><text class="n" x="50" y="86">Push</text><text class="n" x="190" y="86">Test</text><text class="n" x="330" y="86">Build</text><text class="n" x="470" y="86">Deploy</text></g></svg><p>The GitHub Actions release steps. A failed test stops the release.</p></div></article>
+<div class="fig"><svg viewBox="0 0 520 130" role="img" aria-label="Pipeline: push code, run tests, build Docker image, deploy"><g fill="none" stroke="#17262e" stroke-width="2"><path class="pipe" d="M50 40H470"/></g><g fill="#0d6478"><circle class="step" style="--i:0" cx="50" cy="40" r="13"/><circle class="step" style="--i:1" cx="190" cy="40" r="13"/><circle class="step" style="--i:2" cx="330" cy="40" r="13"/><circle class="step" style="--i:3" cx="470" cy="40" r="13"/></g><g text-anchor="middle"><text class="n" x="50" y="86">Push</text><text class="n" x="190" y="86">Test</text><text class="n" x="330" y="86">Build</text><text class="n" x="470" y="86">Deploy</text></g></svg><p>The GitHub Actions release steps. A failed test stops the release.</p></div></article>
 </div></section>
 <div class="wrap more" id="about">
 <div><h2>About me</h2>
 <p>I'm studying for an MSc in Data Science and AI at the Asian Institute of Technology. Before that I built forecasting, recommendation and computer vision models for e-commerce companies. My first degree is in physics.</p>
 <p>I also teach Python and machine learning at TechPro Education, and co-wrote <a href="https://www.amazon.com/dp/B0DK446QCS">Easy Machine Learning for Everyone</a>. I write about data science on <a href="https://medium.com/@denthusiasts">Medium</a>.</p>
-<p>In 2026 my team won the Most Sustainable Award at a Bangkok hackathon with GreenGrain.ai, a carbon reporting tool for small rice mills.</p></div>
+<p>In 2026 I won the Most Sustainable Award at a Bangkok hackathon as a one-person team, with GreenGrain.ai, a carbon reporting tool for small rice mills.</p></div>
 <div><h2>Smaller projects</h2><ul>
 <li><a href="https://github.com/fedayi67/Churn-Prediction-Classification-with-ANN">Customer churn prediction</a><span>Neural network in Keras with a Streamlit app</span></li>
 <li><a href="https://github.com/fedayi67/Next-Word-Prediction-Project-of-Shakespeare-Hamlet-with-LSTM-GRU">Next word prediction</a><span>LSTM network trained on Hamlet</span></li>
@@ -142,6 +244,7 @@ footer p{margin-top:14px}
 <li><a href="https://github.com/fedayi67/Movie-Recommender-System">Movie recommender</a><span>Exploration of film data and a recommendation engine</span></li>
 </ul></div></div>
 </main>
+<dialog id="zoom" aria-label="Dashboard, full size"><form method="dialog"><button>Close</button></form><img alt=""></dialog>
 <footer id="contact"><div class="wrap"><h2>Looking for a machine learning engineer?</h2><p>I'm open to remote and part-time work. Email <a href="mailto:jawed.fedayi67@gmail.com">jawed.fedayi67@gmail.com</a> or message me on <a href="https://www.linkedin.com/in/ajf67/">LinkedIn</a>.</p></div></footer>
 <script>
 const D=[["2023-01-16",26.0,23.6,36.2,23.4],["2023-01-17",32.0,27.9,39.8,25.4],["2023-01-18",28.0,33.6,37.9,31.1],["2023-01-19",22.0,32.0,46.6,30.4],["2023-01-20",29.0,30.3,46.0,30.7],["2023-01-21",33.0,34.6,46.0,32.8],["2023-01-22",39.0,36.7,63.2,34.2],["2023-01-23",52.0,42.3,71.7,41.2],["2023-01-24",48.0,49.9,59.8,45.2],["2023-01-25",23.0,46.0,34.2,42.5],["2023-01-26",39.0,30.8,38.8,30.5],["2023-01-27",46.0,42.8,60.5,44.4],["2023-01-28",22.0,46.9,44.1,45.5],["2023-01-29",27.0,30.0,41.4,29.8],["2023-01-30",36.0,38.0,52.4,38.0],["2023-01-31",59.0,43.2,68.4,42.3],["2023-02-01",79.0,58.0,75.4,58.2],["2023-02-02",84.0,67.0,56.5,64.3],["2023-02-03",38.0,67.4,45.4,62.8],["2023-02-04",28.0,30.8,31.0,30.7],["2023-02-05",18.0,25.7,30.0,23.1],["2023-02-06",16.0,21.2,30.9,22.1],["2023-02-07",15.0,19.8,29.5,22.0],["2023-02-08",14.0,19.3,27.4,22.0],["2023-02-09",14.0,18.7,34.5,21.1],["2023-02-10",12.0,17.1,22.5,19.4],["2023-02-11",13.0,15.0,24.2,16.7],["2023-02-12",13.0,16.6,22.7,16.9],["2023-02-13",15.0,15.6,22.3,17.0],["2023-02-14",18.0,16.7,23.7,20.7],["2023-02-15",31.0,19.1,24.8,22.4],["2023-02-16",26.0,29.8,31.9,31.3],["2023-02-17",33.0,27.5,33.5,27.2],["2023-02-18",44.0,34.2,34.4,32.5],["2023-02-19",53.0,41.9,40.1,40.4],["2023-02-20",38.0,47.3,44.8,45.6],["2023-02-21",38.0,36.9,47.7,37.3],["2023-02-22",45.0,36.5,42.3,34.0],["2023-02-23",48.0,43.6,44.7,41.2],["2023-02-28",53.0,44.1,51.3,44.2],["2023-03-01",53.0,52.0,50.5,52.5],["2023-03-02",46.0,49.4,51.9,48.4],["2023-03-03",36.0,44.0,54.7,46.2],["2023-03-04",53.0,39.9,58.7,41.4],["2023-03-05",54.0,52.6,57.6,51.1],["2023-03-06",58.0,52.2,56.4,49.2],["2023-03-07",76.0,53.8,56.8,50.1],["2023-03-08",66.0,64.7,39.2,59.7],["2023-03-09",49.0,54.0,37.6,53.1],["2023-03-10",48.0,40.2,33.3,40.3],["2023-03-11",39.0,40.7,30.8,40.3],["2023-03-12",34.0,33.7,25.9,33.4],["2023-03-13",41.0,30.4,24.2,30.0],["2023-03-14",44.0,40.2,36.9,39.8],["2023-03-17",24.0,26.6,26.7,26.4],["2023-03-18",21.0,24.3,26.4,25.9],["2023-03-19",20.0,22.2,25.9,23.9],["2023-03-20",21.0,20.7,24.7,23.4],["2023-03-21",21.0,21.1,23.3,23.4],["2023-03-22",23.0,20.4,22.7,22.4],["2023-03-23",15.0,21.3,24.8,22.1],["2023-03-24",17.0,14.9,22.3,18.6],["2023-03-25",19.0,17.1,23.1,21.4],["2023-03-26",16.0,18.4,22.7,20.5],["2023-03-27",16.0,16.0,21.6,18.2],["2023-03-28",12.0,16.6,23.1,20.3],["2023-03-29",13.0,13.2,16.9,16.2],["2023-03-30",18.0,15.6,19.9,16.9],["2023-03-31",17.0,18.8,24.5,19.6],["2023-04-01",18.0,16.6,20.2,19.8]];
@@ -151,15 +254,75 @@ const mon={"2023-01-16":"16 Jan"};let g="";
 [0,25,50,75].forEach(v=>g+=`<line x1="44" x2="974" y1="${Y(v)}" y2="${Y(v)}" stroke="#d3dce0"/><text x="34" y="${Y(v)+5}" text-anchor="end">${v}</text>`);
 D.forEach((r,i)=>{if(r[0].endsWith("-01")||i===0){const d=new Date(r[0]+"T00:00Z");g+=`<text x="${X(i)}" y="324">${d.toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})}</text>`}});
 const svg=document.getElementById("chart");
-svg.innerHTML=g+`<path d="${path(1)}" fill="none" stroke="#17262e" stroke-width="2.5" stroke-linejoin="round"/><path id="pred" d="${path(2)}" fill="none" stroke="#0d6478" stroke-width="3.5" stroke-linejoin="round"/>`;
+svg.innerHTML=g+`<clipPath id="seen"><rect id="seenBox" x="0" y="-20" width="1000" height="360"/></clipPath><g clip-path="url(#seen)"><path d="${path(1)}" fill="none" stroke="#17262e" stroke-width="2.5" stroke-linejoin="round"/><path id="pred" d="${path(2)}" fill="none" stroke="#0d6478" stroke-width="3.5" stroke-linejoin="round"/></g><g id="day"><line y1="14" y2="300" stroke="#bf4417" stroke-width="1.5"/><circle r="6.5" fill="#bf4417" stroke="#fff" stroke-width="2"/><text class="tag" y="8"></text></g>`;
 const info={2:["5.55","","#0d6478"],3:["9.47","The error jumps by 71%.","#bf4417"],4:["6.16","Most of the accuracy comes back.","#0d6478"]};
-document.querySelectorAll(".modes button").forEach(b=>b.addEventListener("click",()=>{
- document.querySelectorAll(".modes button").forEach(o=>o.setAttribute("aria-pressed",o===b));
+const modeButtons=document.querySelectorAll(".station .modes button");
+modeButtons.forEach(b=>b.addEventListener("click",()=>{
+ modeButtons.forEach(o=>o.setAttribute("aria-pressed",o===b));
  const m=b.dataset.m,p=document.getElementById("pred");p.setAttribute("d",path(m));p.style.d=`path("${path(m)}")`;p.setAttribute("stroke",info[m][2]);
  document.querySelector(".key i.f").style.borderTopColor=info[m][2];
  document.getElementById("err").textContent=info[m][0];document.getElementById("say").textContent=info[m][1];}));
 const F=[["Winter",.0152,.0051,.0254],["Evening start",.0084,-.0007,.0175],["Low price just before",-.0066,-.0182,.0050],["Each extra hour",-.0001,-.0012,.0010]],fx=v=>330+v*7000;
-document.getElementById("forest").innerHTML=`<line x1="${fx(0)}" x2="${fx(0)}" y1="6" y2="205" stroke="#17262e" stroke-dasharray="3 4"/>`+F.map(([n,e,l,h],i)=>{const y=30+i*50,c=i?"#6b7d86":"#0d6478";return `<text x="0" y="${y+5}">${n}</text><line x1="${fx(l)}" x2="${fx(h)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="4"/><circle cx="${fx(e)}" cy="${y}" r="8" fill="${c}"/>`}).join("")+[-.02,0,.02].map(v=>`<text x="${fx(v)}" y="232" text-anchor="middle">${v}</text>`).join("");
+document.getElementById("forest").innerHTML=`<line x1="${fx(0)}" x2="${fx(0)}" y1="6" y2="205" stroke="#17262e" stroke-dasharray="3 4"/>`+F.map(([n,e,l,h],i)=>{const y=30+i*50,c=i?"#6b7d86":"#0d6478";return `<text x="0" y="${y+5}">${n}</text><line x1="${fx(l)}" x2="${fx(h)}" y1="${y}" y2="${y}" stroke="${c}" stroke-width="4"/><circle class="est" style="--back:${fx(0)-fx(e)}px" cx="${fx(e)}" cy="${y}" r="8" fill="${c}"/>`}).join("")+[-.02,0,.02].map(v=>`<text x="${fx(v)}" y="232" text-anchor="middle">${v}</text>`).join("");
+// Chart marker and haze: the air above the chart gets dustier with the measured PM2.5
+const motion=document.documentElement.classList.contains("motion"),peak=D.reduce((m,r,i)=>r[1]>D[m][1]?i:m,0);
+const day=document.getElementById("day"),sky=document.querySelector(".sky"),cv=document.getElementById("haze"),cx=cv.getContext("2d");
+let level=D[peak][1],W=0,H=0,until=0,running=false;
+const dust=Array.from({length:240},(_,i)=>({x:Math.random(),y:Math.random(),r:1+Math.random()*3.2,v:.2+Math.random()*.8,p:Math.random()*6.3,e:i%3===0,a:0}));
+function showDay(f){const i=Math.round(f),a=Math.floor(f),b=Math.min(a+1,D.length-1),v=D[a][1]+(D[b][1]-D[a][1])*(f-a),x=X(f);level=v;
+ day.children[0].setAttribute("x1",x);day.children[0].setAttribute("x2",x);day.children[1].setAttribute("cx",x);day.children[1].setAttribute("cy",Y(v));
+ const t=day.children[2],flip=x>700;t.setAttribute("x",x+(flip?-10:10));t.setAttribute("text-anchor",flip?"end":"start");
+ t.textContent=new Date(D[i][0]+"T00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",timeZone:"UTC"})+": "+D[i][1]+" µg/m³";
+ sky.style.setProperty("--smog",Math.max(0,Math.min(.6,(v-20)/100)).toFixed(3))}
+function size(){const k=Math.min(devicePixelRatio||1,2);W=sky.clientWidth;H=sky.clientHeight;cv.width=W*k;cv.height=H*k;cx.setTransform(k,0,0,k,0,0);draw(0)}
+function draw(speed){cx.clearRect(0,0,W,H);const n=level*Math.min(2.6,W*H/400000);
+ dust.forEach((d,i)=>{d.a+=((i<n?1:0)-d.a)*(speed?.06:1);d.x=(d.x+d.v*speed*.0007)%1;d.p+=.012*speed;if(d.a<.02)return;
+  cx.globalAlpha=d.a*.34;cx.fillStyle=d.e?"#bf4417":"#4b5d66";cx.beginPath();cx.arc(d.x*(W+20)-10,d.y*H+Math.sin(d.p)*9,d.r,0,6.3);cx.fill()});cx.globalAlpha=1}
+// Drifts for a few seconds after the last change, then settles
+function stir(ms){until=Math.max(until,performance.now()+ms);if(motion&&!running){running=true;requestAnimationFrame(loop)}else if(!motion)draw(0)}
+function loop(t){const left=until-t;draw(Math.max(0,Math.min(1,left/1200)));if(left>0)requestAnimationFrame(loop);else running=false}
+let sweeping=motion;
+showDay(motion?0:peak);size();addEventListener("resize",size);
+if(motion){const box=document.getElementById("seenBox"),t0=performance.now(),L=D.length-1;box.setAttribute("width",40);stir(5200);
+ requestAnimationFrame(function go(t){if(!sweeping){box.setAttribute("width",1000);return}
+  const k=Math.max(0,Math.min(1,(t-t0)/3000)),b=Math.max(0,Math.min(1,(t-t0-3200)/900)),e=1-Math.pow(1-b,3);
+  showDay(k<1?k*L:L+(peak-L)*e);box.setAttribute("width",k<1?X(k*L)+1:1000);if(b<1)requestAnimationFrame(go);else sweeping=false})}
+["pointermove","pointerdown"].forEach(n=>svg.addEventListener(n,e=>{const r=svg.getScreenCTM(),x=(e.clientX-r.e)/r.a;sweeping=false;
+ showDay(Math.round(Math.max(0,Math.min(D.length-1,(x-44)/930*(D.length-1)))));stir(1600)}));
+
+// Suggested prices: name, today, suggested
+const PR=[["Dominick's 128 oz",3.41,3.76,10],["Florida Gold 64 oz",1.85,2.03,10],["Dominick's 64 oz",1.78,1.60,-9.6],["Tropicana Premium 64 oz",2.96],["Tropicana Premium 96 oz",4.61],["Florida's Natural 64 oz",2.87],["Tropicana 64 oz",2.58],["Minute Maid 64 oz",2.51],["Minute Maid 96 oz",4.29],["Citrus Hill 64 oz",2.43],["Tree Fresh 64 oz",2.26]],px=v=>322+v*9;
+const prices=document.getElementById("prices");
+function drawPrices(on){prices.querySelectorAll("[data-c]").forEach(e=>{const c=+e.dataset.c;
+ if(e.classList.contains("dot"))e.style.transform=`translateX(${on?c*9:0}px)`;else e.style.transform=`scaleX(${on?1:0})`});
+ prices.querySelectorAll(".price").forEach(t=>{t.textContent="$"+(on?t.dataset.b:t.dataset.a)});prices.querySelectorAll(".new").forEach(t=>t.style.opacity=on?1:0)}
+prices.innerHTML=[-10,0,10].map(v=>`<line x1="${px(v)}" x2="${px(v)}" y1="4" y2="350" stroke="${v?"#d3dce0":"#8fa1a9"}"/><text x="${px(v)}" y="376" text-anchor="middle">${v>0?"+":""}${v}%</text>`).join("")+PR.map(([n,a,b,c],i)=>{const y=20+i*31,m=c?" move":"",k=c>0?"#0d6478":"#bf4417";
+ return `<text class="${m}" x="0" y="${y+5}">${n}</text>`+(c?`<rect class="trail" data-c="${c}" x="${Math.min(px(0),px(c))}" y="${y-3}" width="${Math.abs(c)*9}" height="6" fill="${k}" style="transform-origin:${c>0?"left":"right"}"/>`:"")+
+ `<circle class="${c?"dot":""}" ${c?`data-c="${c}"`:""} cx="${px(0)}" cy="${y}" r="${c?8:6}" fill="${c?k:"#8fa1a9"}"/><text class="price${m}" data-a="${a.toFixed(2)}" data-b="${(b||a).toFixed(2)}" x="516" y="${y+5}" text-anchor="end">$${(b||a).toFixed(2)}</text>`}).join("");
+function pick(buttons,fn){buttons.forEach(b=>b.addEventListener("click",()=>{buttons.forEach(o=>o.setAttribute("aria-pressed",o===b));fn(b)}))}
+pick(document.querySelectorAll("[data-p]"),b=>drawPrices(b.dataset.p==="1"));
+drawPrices(!motion);
+
+// One dot for each of 100 negative reviews
+const dots=document.getElementById("dots"),order=Array.from({length:100},(_,i)=>(i*37+11)%100);
+dots.innerHTML=order.map((_,i)=>`<i style="--i:${i}"></i>`).join("");
+function drawDots(n){[...dots.children].forEach((d,i)=>d.classList.toggle("on",order[i]<n));}
+pick(document.querySelectorAll("[data-r]"),b=>{drawDots(+b.dataset.r);document.getElementById("found").textContent=b.dataset.r});
+drawDots(motion?0:87);
+
+// Figures play once, when they come into view
+if(motion){const start=el=>{el.classList.add("in");
+  if(el.contains(prices))setTimeout(()=>drawPrices(document.querySelector('[data-p="1"]').getAttribute("aria-pressed")==="true"),350);
+  if(el.contains(dots))drawDots(+document.querySelector('[data-r][aria-pressed=true]').dataset.r);
+  el.querySelectorAll(".n").forEach(t=>{const m=t.textContent.match(/^(\D*)([\d.,]+)(\D*)$/);if(!m)return;const v=+m[2].replace(/,/g,""),dp=(m[2].split(".")[1]||"").length,t0=performance.now(),end=t.textContent;
+   requestAnimationFrame(function up(now){const k=Math.max(0,Math.min(1,(now-t0)/1100)),e=1-Math.pow(1-k,3);t.textContent=k<1?m[1]+(v*e).toLocaleString("en-US",{minimumFractionDigits:dp,maximumFractionDigits:dp})+m[3]:end;if(k<1)requestAnimationFrame(up)})})};
+ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){io.unobserve(e.target);start(e.target)}}),{threshold:.25});
+ document.querySelectorAll(".project>div,.pair figure").forEach(e=>io.observe(e))}
+
+// Dashboards open at full size
+const zoom=document.getElementById("zoom");
+document.querySelectorAll(".pair button").forEach(b=>b.addEventListener("click",()=>{const a=b.querySelector("img"),z=zoom.querySelector("img");z.src=a.src;z.alt=a.alt;zoom.showModal()}));
+zoom.addEventListener("click",e=>{if(e.target===zoom)zoom.close()});
 </script>
 </body>
 </html>
