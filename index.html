@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmad Jawid Fedayi, machine learning engineer</title>
-<meta name="description" content="Machine learning projects by Ahmad Jawid Fedayi: air pollution, supermarket pricing, flood insurance, customer reviews, online shopping and Power BI dashboards.">
+<meta name="description" content="Machine learning projects by Ahmad Jawid Fedayi: air pollution, a carbon assistant for rice mills, supermarket pricing, flood insurance, customer reviews, online shopping and Power BI dashboards.">
 <script>if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&"IntersectionObserver"in window)document.documentElement.classList.add("motion")</script>
 <style>
 @font-face{font-family:Archivo;src:url(fonts/archivo.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
@@ -153,12 +153,21 @@ dialog form button{font:600 1rem "Source Sans 3",sans-serif;min-height:44px;padd
 #ask label{font-weight:600}.askrow{display:flex;gap:8px;margin-top:8px}.askrow input{flex:1;min-width:0;font:400 1.1rem "Source Sans 3",sans-serif;color:var(--ink);background:#fff;border:1.5px solid var(--ink);border-radius:0;padding:10px 14px;min-height:48px}.askrow button{font:600 1.06rem "Source Sans 3",sans-serif;background:var(--ink);color:#fff;border:0;padding:0 24px;min-height:48px;cursor:pointer}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 18px}.chips button{font-family:"Source Sans 3",sans-serif;font-weight:500;min-height:44px;text-align:left;color:var(--teal);background:#e6ecee;border:0;cursor:pointer}.chips button:hover{background:#d5dfe3}
 .answer{min-height:210px}.answer strong{display:block;font:700 2rem/1.2 Archivo,sans-serif}.answer .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;padding:5px 0;font-size:1.04rem}.answer .row b{font-variant-numeric:tabular-nums}.answer .row i{grid-column:1/-1;height:5px;background:var(--teal);transform-origin:left;animation:grow .5s ease both}
-@media(max-width:820px){.stats div{flex:1 1 130px}#events text{font-size:20px}}
+@media(max-width:820px){.stats div{flex:1 1 130px}#events text,#g-peers text{font-size:20px}}
 @keyframes grow{from{transform:scaleX(0)}}
 details{margin-top:8px}summary{cursor:pointer;color:var(--teal);font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:1.2em}details[open] summary::before{content:"\2212"}pre{margin:0;padding:14px;background:#e6ecee;font:400 .92rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
 .classes{margin-top:12px}.classes div{display:grid;grid-template-columns:5.2em minmax(0,1fr) 3em;gap:2px 12px;align-items:center;padding:6px 0;color:var(--soft)}.classes div.top1{color:var(--ink);font-weight:700}.classes span{grid-column:2/-1;font-size:.95rem;font-weight:400;color:var(--soft)}.classes em{display:block;height:18px;background:#dfe6e9;font-style:normal}.classes em::before{content:"";display:block;height:100%;width:var(--w);background:#8fa1a9;transition:width .35s}.classes .top1 em::before{background:var(--teal)}.classes b{text-align:right;font-variant-numeric:tabular-nums}
 #events circle{transition:cy .5s,opacity .35s,fill .35s}#events .avg{transition:transform .5s}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.project h3,.station h3,.board .sub{font-size:1.12rem;font-weight:680;color:var(--ember);margin-top:20px}.fig h3{margin:0 0 6px}.station h3{margin-top:0}.board .sub{color:#f0a384;margin:0 0 6px;font-size:1.12rem}
+.project h3+p{margin-top:6px}.project .intro{font-size:1.2rem;line-height:1.5}.board .sub+p+p{margin-top:14px}
+.station-top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:start;margin-top:18px}.station-top .modes{margin-top:14px}.station .role{color:var(--soft);font-size:1.02rem;margin-top:18px}
+.project{align-items:start}.tech{margin-top:14px}.tech p{margin-top:0;margin-bottom:12px}
+.split{display:flex;height:28px;background:#dfe6e9;margin-top:20px}.split i{transition:width .35s}#g-bar-e,.legend .el{background:var(--teal)}#g-bar-d,.legend .di{background:var(--ember)}.legend .di{border-color:var(--ember)}#g-bar-h,.legend .hu{background:#c9973a}.legend .hu{border-color:#c9973a}
+#g-peers{margin-top:14px}#g-peers .you{transition:transform .35s}#g-peers .you text{font-weight:700;fill:var(--ink)}
+#mill .say{min-height:0}.tips{list-style:none;margin:6px 0 0;padding:0}.tips li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;padding:8px 0;border-top:1px solid var(--line);font-size:1.04rem}
+.alert{background:#f7e3d9;padding:18px 20px}.alert p{margin:0;color:var(--ink);font-size:1.08rem}.alert button{margin-top:14px;font:600 1.04rem "Source Sans 3",sans-serif;background:var(--ink);color:#fff;border:0;padding:0 20px;min-height:48px;cursor:pointer}
+@media(max-width:820px){.station-top{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -170,50 +179,81 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--teal);font-weight:600;
 <div class="sky"><canvas id="haze" aria-hidden="true"></canvas>
 <div class="wrap hero">
 <h1>I build machine learning models and check that they hold up.</h1>
-<p class="lead">Machine learning engineer and data science instructor in Bangkok. You can try the projects below: move the sliders, press the buttons and ask questions to see how each model behaves.</p>
+<p class="lead">Machine learning engineer and data science instructor in Bangkok. Each project below starts with what it is in simple words, then lets you try it yourself.</p>
 <section class="station" aria-labelledby="st">
-<div class="station-top"><div><h2 id="st">Can a model forecast tomorrow's air in Bangkok?</h2><p>PM2.5 is dust fine enough to reach deep into the lungs. A higher line means dirtier air. The black line is what a sensor in Khlong Chan measured, and the coloured line is what my model forecast the day before. Now break the sensor.</p></div>
-<div class="modes" role="group" aria-label="Sensor state"><button aria-pressed="true" data-m="2">Sensor working</button><button aria-pressed="false" data-m="3">Break the sensor</button><button aria-pressed="false" data-m="4">Fix it with nearby sensors</button></div></div>
+<h2 id="st">Forecasting Bangkok's air pollution</h2>
+<div class="station-top"><div><h3>What it is</h3><p>PM2.5 is dust fine enough to reach deep into the lungs. This model forecasts tomorrow's level at 12 places in Bangkok. If a sensor breaks, it borrows readings from the sensors nearby.</p></div>
+<div><h3>Try it</h3><p>Break the sensor and watch the forecast. The black line is the real air, the coloured line is what the model said the day before. Higher means dirtier.</p><div class="modes" role="group" aria-label="Sensor state"><button aria-pressed="true" data-m="2">Sensor working</button><button aria-pressed="false" data-m="3">Break the sensor</button><button aria-pressed="false" data-m="4">Fix it with nearby sensors</button></div></div></div>
 <svg class="chart" id="chart" viewBox="0 0 1000 330" role="img" aria-label="Line chart of measured and forecast PM2.5"></svg>
 <div class="readout" aria-live="polite"><span class="key"><i></i>Measured</span><span class="key"><i class="f"></i>Forecast the day before</span><span><b id="err">5.55</b> average error at 12 stations, lower is better</span></div>
 <p class="say" id="say" aria-live="polite">With its sensor working, the forecast stays close to the real air.</p>
-<p class="small">Units are micrograms of dust per cubic metre of air (µg/m³). Real test data, January to March 2023. Move along the chart to read each day.</p>
+<p class="small">Units are micrograms of dust per cubic metre of air (µg/m³). Real test data from Khlong Chan, January to March 2023. Move along the chart to read each day.</p>
+<p class="role">I did the data work, machine learning, testing and pipeline. Han Htoo Zaw built and deployed the web app and wrote the report.</p>
+<div class="links"><a href="https://github.com/fedayi67/bangkok-pm25-forecasting">Code and notebooks</a></div>
+<details class="tech"><summary>Results and method</summary>
+<p>When a sensor fails, readings from nearby stations recover 84% of the lost accuracy. The average error is 5.55 µg/m³ with the sensor working, 9.47 with it broken and 6.16 when rebuilt from its neighbours, on 2,084 forecasts from 2023.</p>
+<p>With a working sensor, the model beats "tomorrow equals today" by only 4%, which isn't statistically significant. The value is in what happens when things break.</p></details>
 </section>
 </div></div>
 <section class="work" id="projects"><div class="wrap">
-<article class="project"><div><h2>Forecasting Bangkok's air pollution</h2>
-<p>Forecasts tomorrow's fine dust (PM2.5) at 12 stations. When a sensor fails, readings from nearby stations recover 84% of the lost accuracy.</p>
-<p>With a working sensor, the model beats "tomorrow equals today" by only 4%, which isn't statistically significant. The value is in what happens when things break.</p>
-<p class="role">I did the data work, machine learning, testing and pipeline. Han Htoo Zaw built and deployed the web app and wrote the report.</p>
-<div class="links"><a href="https://github.com/fedayi67/bangkok-pm25-forecasting">Code and notebooks</a></div></div>
-<div class="fig"><svg viewBox="0 0 520 240" role="img" aria-label="Average error: 5.55 sensor working, 9.47 sensor broken, 6.16 rebuilt from neighbours"><g transform="translate(0,20)"><text y="0">Sensor working</text><rect class="bar" y="10" width="264" height="26" fill="#0d6478"/><text class="n" x="274" y="30">5.55</text><text y="72">Sensor broken</text><rect class="bar b2" y="82" width="450" height="26" fill="#bf4417"/><text class="n" x="460" y="102">9.47</text><text y="144">Rebuilt from neighbours</text><rect class="bar b3" y="154" width="293" height="26" fill="#0d6478"/><text class="n" x="303" y="174">6.16</text></g></svg><p>Average error in µg/m³ on 2,084 forecasts from 2023. Lower is better.</p></div></article>
+<article class="project"><div><h2>GreenGrain.ai: a carbon assistant for small rice mills</h2>
+<h3>What it is</h3>
+<p class="intro">Working out a carbon footprint, the climate-warming gases a business causes, is hard for a small rice mill. With this app the owner sends a photo of the electricity bill in a chat and answers a few short questions. Back comes the footprint, ways to cut the bill and a statement for buyers or banks.</p>
+<p>The app's Thai name is KhaoWatt, and GreenGrain.ai is the AI behind it. It won the Most Sustainable Award at the Create Lasting Impact Hackathon 2026 in Bangkok.</p>
+<p class="role">I built it as a one-person team.</p>
+<details class="tech"><summary>Results and method</summary>
+<p>In the design, AI reads the photos, asks the questions and writes the statement. The carbon numbers come from fixed rules, so the same bill always gives the same answer and every figure can be checked.</p>
+<p>It is a prototype: the AI steps are scripted to show the flow, and the emission factors are approximate. Husk emissions follow IPCC default values. CO₂ from burning husk is reported separately, as the husk grew by taking it from the air.</p></details></div>
+<div class="fig" id="mill"><h3>Try it</h3><p class="how">Choose a sample mill, then change what it uses in a month and watch its footprint.</p>
+<div class="modes" role="group" aria-label="Sample mill"><button aria-pressed="true" data-g="A">High use</button><button aria-pressed="false" data-g="B">Efficient</button><button aria-pressed="false" data-g="C">Misread bill</button></div>
+<div class="alert" id="g-alert" hidden role="status"><p><b>Wait, is this right?</b> The app read 886,000 kWh from a photo with glare. That is 216 kWh a tonne, about ten times more than similar mills use, so it stops and asks the owner.</p><button type="button" id="g-fix">Correct it to 88,600 kWh</button></div>
+<div id="g-body">
+<label class="slide">Rice milled, before husking<output id="g-t-o"></output><input type="range" id="g-t" min="1500" max="6000" step="50" value="3700"></label>
+<label class="slide">Electricity used<output id="g-e-o"></output><input type="range" id="g-e" min="30000" max="150000" step="100" value="94400"></label>
+<label class="slide">Diesel bought<output id="g-d-o"></output><input type="range" id="g-d" min="0" max="4000" step="50" value="1400"></label>
+<label class="slide">Rice husk burned for heat<output id="g-h-o"></output><input type="range" id="g-h" min="0" max="2" value="1"></label>
+<div class="stats" aria-live="polite"><div><b id="g-total"></b><span>CO₂e this month</span></div><div><b id="g-per"></b><span>for each tonne milled</span></div></div>
+<div class="split" aria-hidden="true"><i id="g-bar-e"></i><i id="g-bar-d"></i><i id="g-bar-h"></i></div><div class="legend"><span><i class="el"></i>Electricity</span><span><i class="di"></i>Diesel</span><span><i class="hu"></i>Burning husk</span></div>
+<svg id="g-peers" viewBox="0 0 520 78" role="img" aria-label="Electricity per tonne compared with 10 similar mills"></svg>
+<p class="say" id="g-say" aria-live="polite"></p>
+<ul class="tips" id="g-tips"></ul></div>
+<p>Uses the prototype's own rules. The sample mills are made up. The 10 grey dots are real mills in Northeast Thailand, measured in a <a href="https://ph02.tci-thaijo.org/index.php/sej/article/view/134769">2017 study</a>. Savings are rough estimates.</p></div></article>
 
 <article class="project"><div><h2>Which supermarket prices should change?</h2>
-<p>The model learned from 106,139 weekly sales records of 11 orange juices in 83 stores. It suggests changing three prices and leaving eight alone, because the evidence for those isn't clear or there is little to gain.</p>
-<p>The plan should raise weekly juice profit by 2.4% (likely range 1.7% to 3.0%) without making the usual basket dearer. That is a model estimate, so a shop should test it in a few stores first.</p>
+<h3>What it is</h3>
+<p class="intro">A shop wants to earn more without making its customers pay more. This model learns from past sales how shoppers react to each price, then suggests which prices to raise, lower or leave alone. For 11 orange juices, it would change only three.</p>
 <p class="role">New code on public data, based on a price optimization project I built at an e-commerce company.</p>
-<div class="links"><a href="https://fedayi67.github.io/supermarket-price-optimizer/">Try the price simulator</a><a href="https://github.com/fedayi67/supermarket-price-optimizer">Code and results</a></div></div>
-<div class="fig"><p class="how">Each dot is one juice. Right of the middle line is dearer than today, left is cheaper. Choose a plan and see what it does to profit and to shoppers.</p><div class="modes" role="group" aria-label="Pricing plan"><button aria-pressed="false" data-p="0">Today's prices</button><button aria-pressed="true" data-p="1">My model's plan</button><button aria-pressed="false" data-p="2">Raise everything</button></div>
+<div class="links"><a href="https://fedayi67.github.io/supermarket-price-optimizer/">Try the price simulator</a><a href="https://github.com/fedayi67/supermarket-price-optimizer">Code and results</a></div>
+<details class="tech"><summary>Results and method</summary>
+<p>The model learned from 106,139 weekly sales records of 11 orange juices in 83 stores. It suggests changing three prices and leaving eight alone, because the evidence for those isn't clear or there is little to gain.</p>
+<p>The plan should raise weekly juice profit by 2.4% (likely range 1.7% to 3.0%) without making the usual basket dearer. That is a model estimate, so a shop should test it in a few stores first.</p></details></div>
+<div class="fig"><h3>Try it</h3><p class="how">Each dot is one juice. Right of the middle line is dearer than today, left is cheaper. Choose a plan and see what it does to profit and to shoppers.</p><div class="modes" role="group" aria-label="Pricing plan"><button aria-pressed="false" data-p="0">Today's prices</button><button aria-pressed="true" data-p="1">My model's plan</button><button aria-pressed="false" data-p="2">Raise everything</button></div>
 <div class="stats" aria-live="polite"><div><b id="p-profit"></b><span>weekly juice profit</span></div><div><b id="p-basket"></b><span>cost of the usual basket</span></div></div><p class="say" id="p-say" aria-live="polite"></p>
 <svg class="prices" id="prices" viewBox="0 0 520 390" role="img" aria-label="Price of 11 juices under the chosen plan"></svg><p>Shelf price per bottle. No price may move by more than 10%.</p></div></article>
 
 <article class="project"><div><h2>Flood payout range calculator</h2>
-<p>After a flood, homeowners must plan repairs before knowing what insurance will pay. This app gives a likely range from ten simple questions.</p>
-<p>It learned from 774,990 US claims and was tested only on floods it had never seen. In testing, 50.3% of payouts fell inside the range, against a target of 50%. On unusual floods in 2025 that dropped to 44.2%, so it needs recalibrating each season.</p>
+<h3>What it is</h3>
+<p class="intro">After a flood, people must plan repairs before they know what the insurance will pay. This app asks ten simple questions about the house and the water, then gives a likely range. It learned from 774,990 past claims in the US.</p>
 <p class="role">I did the machine learning and coding in this repository, in a five-person team. Han Htoo Zaw helped with deployment and the report, Pola Polańska made the presentations, Uthsab Chakma wrote most of the report, and Kan Lin helped with it.</p>
-<div class="links"><a href="https://flood-payout-alpha.duckdns.org">Try the live app</a><a href="https://github.com/fedayi67/flood-payout-range-calculator">Code and notebooks</a></div></div>
-<div class="fig" id="flood"><p class="how">Raise the water inside this one-floor house, built in 1985, and see how the likely payout changes.</p>
+<div class="links"><a href="https://flood-payout-alpha.duckdns.org">Try the live app</a><a href="https://github.com/fedayi67/flood-payout-range-calculator">Code and notebooks</a></div>
+<details class="tech"><summary>Results and method</summary>
+<p>After a flood, homeowners must plan repairs before knowing what insurance will pay. This app gives a likely range from ten simple questions.</p>
+<p>It learned from 774,990 US claims and was tested only on floods it had never seen. In testing, 50.3% of payouts fell inside the range, against a target of 50%. On unusual floods in 2025 that dropped to 44.2%, so it needs recalibrating each season.</p></details></div>
+<div class="fig" id="flood"><h3>Try it</h3><p class="how">Raise the water inside this one-floor house, built in 1985, and see how the likely payout changes.</p>
 <svg viewBox="0 0 520 190" aria-hidden="true"><defs><clipPath id="room"><path d="M150 78H370V170H150Z"/></clipPath></defs><path d="M130 82L260 18L390 82" fill="none" stroke="#17262e" stroke-width="5" stroke-linejoin="round"/><rect x="150" y="78" width="220" height="92" fill="#fff"/><rect x="180" y="100" width="42" height="34" fill="#e6ecee" stroke="#17262e" stroke-width="2"/><rect x="298" y="100" width="42" height="34" fill="#e6ecee" stroke="#17262e" stroke-width="2"/><rect x="242" y="102" width="36" height="68" fill="#cbb7a6" stroke="#17262e" stroke-width="2"/><g clip-path="url(#room)"><rect id="water" x="150" y="78" width="220" height="92" fill="#0d6478" opacity=".62"/></g><rect x="150" y="78" width="220" height="92" fill="none" stroke="#17262e" stroke-width="4"/><path d="M40 171H480" stroke="#17262e" stroke-width="3"/></svg>
 <label class="slide">Water inside<output id="f-depth"></output><input type="range" id="f-in" min="0" max="24" value="4"></label>
 <div class="track"><i id="f-range"></i><u id="f-mid"></u></div><div class="ends"><span>$0</span><span>Policy limit $250,000</span></div>
 <p class="say" aria-live="polite">About half of similar claims were paid between <b id="f-lo"></b> and <b id="f-hi"></b>. Middle guess: <b id="f-m"></b>.</p></div></article>
 
 <article class="project"><div><h2>Finding the unhappy customers in reviews</h2>
-<p>Most online reviews are happy, so complaints are easy to miss. This model finds 87% of the negative ones, on products it had never seen. A ready-made sentiment tool, VADER, finds 26%.</p>
-<p>About 73% of the reviews it flags really are negative. It also shows what went wrong: an unflattering shape and poor quality set unhappy customers apart, more than size does.</p>
+<h3>What it is</h3>
+<p class="intro">A shop gets thousands of reviews. Most are happy, so the complaints are easy to miss. This model reads every review and picks out the unhappy ones, so that someone can act on them. It finds 87 of every 100.</p>
 <p class="role">New code on public clothing reviews, based on a sentiment project my team did for an e-commerce company.</p>
-<div class="links"><a href="https://github.com/fedayi67/clothing-review-sentiment">Code and results</a></div></div>
-<div class="fig" id="rev"><p class="how">How easily should the model flag a review as a complaint? Slide right to catch more complaints, and see how the false alarms grow.</p>
+<div class="links"><a href="https://github.com/fedayi67/clothing-review-sentiment">Code and results</a></div>
+<details class="tech"><summary>Results and method</summary>
+<p>Most online reviews are happy, so complaints are easy to miss. This model finds 87% of the negative ones, on products it had never seen. A ready-made sentiment tool, VADER, finds 26%.</p>
+<p>About 73% of the reviews it flags really are negative. It also shows what went wrong: an unflattering shape and poor quality set unhappy customers apart, more than size does.</p></details></div>
+<div class="fig" id="rev"><h3>Try it</h3><p class="how">How easily should the model flag a review as a complaint? Slide right to catch more complaints, and see how the false alarms grow.</p>
 <label class="slide">How many to flag<output id="r-lab"></output><input type="range" id="r-in" min="0" max="18" value="10"></label><div class="ends"><span>Only clear complaints</span><span>Anything suspicious</span></div>
 <div class="dots" id="dots" aria-hidden="true"></div>
 <p class="say" aria-live="polite"><span class="count" id="found"></span> of every 100 complaints found. <span class="count" id="wrong"></span> of every 100 flags are false alarms.</p>
@@ -222,14 +262,14 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--teal);font-weight:600;
 <section class="boards" id="dashboards" aria-labelledby="bi"><div class="wrap">
 <h2 id="bi">Power BI dashboards</h2>
 <article class="board"><div class="boards-top"><h3>Global Superstore report</h3>
-<div><p>A report on 51,290 order lines from 165 countries, with linked pages for products, customers and regions. Sales reached $4.30M in 2015, up 26% in a year. Tables were the only product group that lost money.</p>
+<div><h3 class="sub">What it is</h3><p>A shop owner opens this report to see what sells, where, and what makes or loses money. It covers 51,290 order lines from 165 countries. Sales reached $4.30M in 2015, up 26% in a year. Tables were the only product group that lost money.</p>
 <p>Built on a public sample dataset. <a href="https://github.com/fedayi67/Global-Superstore-Report-Power-BI">Get the Power BI file</a></p></div></div>
 <div class="pair">
 <figure><button type="button" aria-label="Enlarge: Products: what sells and what makes money"><img src="images/power-bi-superstore-products.webp" width="2400" height="1350" loading="lazy" alt="Product page: 2015 sales of $4.30M, profit of $504K, sales by category and sub-category, and the ten most profitable products"></button><figcaption>Products: what sells and what makes money</figcaption></figure>
 <figure><button type="button" aria-label="Enlarge: Regions: where sales and profit come from"><img src="images/power-bi-superstore-regions.webp" width="2400" height="1350" loading="lazy" alt="Region page: world map of sales by region and category, profit flows between categories and markets, and sales by region"></button><figcaption>Regions: where sales and profit come from</figcaption></figure>
 </div></article>
 <article class="board"><div class="boards-top"><h3>Top sellers on Amazon Canada</h3>
-<div><p>A report on 61,032 listings from 12 large sellers. On listings that didn't qualify for the buy box, the main "Add to cart" offer, it was empty about half of the time. On the others it was empty 10% of the time.</p>
+<div><h3 class="sub">What it is</h3><p>This report shows an online seller what its biggest rivals offer and where they run short. It covers 61,032 listings from 12 large sellers. On listings that didn't qualify for the buy box, the main "Add to cart" offer, it was empty about half of the time. On the others it was empty 10% of the time.</p>
 <p>A team project for an e-commerce company, using Amazon listing data from Keepa. <a href="https://github.com/fedayi67/amazon-sellers-power-bi">See the report summary</a></p></div></div>
 <div class="pair">
 <figure><button type="button" aria-label="Enlarge: Overview: who sells what, and how well it ranks"><img src="images/power-bi-amazon-overview.webp" width="2400" height="1350" loading="lazy" alt="Overview page: 61,032 listings from 12 sellers, by category, Amazon availability and seller, with average sales rank"></button><figcaption>Overview: who sells what, and how well it ranks</figcaption></figure>
@@ -239,21 +279,27 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--teal);font-weight:600;
 </div></section>
 <section class="work"><div class="wrap">
 <article class="project"><div><h2>What an online shop can learn from its orders</h2>
-<p>Three models on 522,568 real sales lines: what customers buy together, how much stock to hold and who comes back.</p>
-<p>Recommendations are the clear win, about nine times better than suggesting best sellers. Weekly demand is harder: the model barely beats an average, but its stock levels covered 91% of weeks.</p>
+<h3>What it is</h3>
+<p class="intro">A shop's old orders hold useful clues. My models use them to suggest what a customer may want next, how much stock to keep and who is likely to come back. You can try the suggestions here.</p>
 <p class="role">New code on public data, based on the kind of work I did for e-commerce companies.</p>
-<div class="links"><a href="https://github.com/fedayi67/ecommerce-customer-analytics">Code and demo app</a></div></div>
-<div class="fig" id="recs"><p class="how">Put a product in the basket and see what the model suggests next. Press a suggestion to keep going.</p>
+<div class="links"><a href="https://github.com/fedayi67/ecommerce-customer-analytics">Code and demo app</a></div>
+<details class="tech"><summary>Results and method</summary>
+<p>Three models on 522,568 real sales lines: what customers buy together, how much stock to hold and who comes back.</p>
+<p>Recommendations are the clear win, about nine times better than suggesting best sellers. Weekly demand is harder: the model barely beats an average, but its stock levels covered 91% of weeks.</p></details></div>
+<div class="fig" id="recs"><h3>Try it</h3><p class="how">Put a product in the basket and see what the model suggests next. Press a suggestion to keep going.</p>
 <div class="modes" id="b-start" role="group" aria-label="Start with a product"></div>
 <div class="basket" aria-live="polite"><p>In the basket</p><b id="b-item"></b><p>The model suggests</p><div id="b-next"></div></div>
 <p>To test it, I hid one item from each of 3,000 later baskets. The model guessed it within five tries 19.6% of the time. Suggesting best sellers managed 2.1%.</p></div></article>
 
 <article class="project"><div><h2>Sorting product photos, and asking for help</h2>
-<p>The model sorts the photos it is sure about and sends the rest to a person. On 10,000 new photos it sorted 85% by itself, and 97.3% of those were right.</p>
-<p>I aimed for 98%, so a real shop should set it a little stricter. Shirts are the hardest: only 74% are recognised.</p>
+<h3>What it is</h3>
+<p class="intro">Every new product photo has to go in the right category, such as bags, dresses or trainers. This model does that by itself when it is sure, and asks a person when it isn't.</p>
 <p class="role">New code on public data, based on photo sorting work I did for an e-commerce company.</p>
-<div class="links"><a href="https://github.com/fedayi67/product-image-classifier">Code and demo app</a></div></div>
-<div class="fig" id="photos"><p class="how">How sure must the model be before it sorts a photo by itself? Slide right to make it more careful.</p>
+<div class="links"><a href="https://github.com/fedayi67/product-image-classifier">Code and demo app</a></div>
+<details class="tech"><summary>Results and method</summary>
+<p>The model sorts the photos it is sure about and sends the rest to a person. On 10,000 new photos it sorted 85% by itself, and 97.3% of those were right.</p>
+<p>I aimed for 98%, so a real shop should set it a little stricter. Shirts are the hardest: only 74% are recognised.</p></details></div>
+<div class="fig" id="photos"><h3>Try it</h3><p class="how">How sure must the model be before it sorts a photo by itself? Slide right to make it more careful.</p>
 <label class="slide">Must be at least<output id="s-lab"></output><input type="range" id="s-in" min="30" max="99" value="80"></label>
 <div class="tiles" id="tiles" role="img" aria-label="30 test photos, marked as sorted correctly, sorted wrongly or sent to a person"></div>
 <div class="legend"><span><i class="good"></i>Sorted correctly</span><span><i class="bad"></i>Sorted wrongly</span><span><i class="ask"></i>Sent to a person</span></div>
@@ -261,30 +307,39 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--teal);font-weight:600;
 <p>The two numbers come from all 10,000 test photos. The 30 shown include extra hard ones.</p></div></article>
 
 <article class="project"><div><h2>Ask a shop's data a question</h2>
-<p>Type a question in plain English and get the answer, with the database query (SQL) behind it. If the assistant doesn't understand a word, it says so instead of guessing.</p>
-<p>My first version gave 9 wrong answers to 29 test questions, so I redesigned it. The new one gave none on 33 fresh questions, though it declined 6 it should have answered.</p>
+<h3>What it is</h3>
+<p class="intro">Shop owners have questions about their sales, but the answers sit in a database that needs code. Here you ask in plain English and get the answer. If the assistant doesn't understand a word, it says so instead of guessing.</p>
 <p class="role">New code on public data, based on a database chatbot I worked on for an e-commerce company.</p>
-<div class="links"><a href="https://github.com/fedayi67/shop-data-assistant">Code and demo app</a></div></div>
-<div class="fig" id="ask"><form id="a-form"><label for="a-q">Ask about a UK gift shop's orders, December 2010 to December 2011</label><div class="askrow"><input id="a-q" type="text" autocomplete="off" maxlength="160" value="Top 5 products in Germany in November"><button>Ask</button></div></form>
+<div class="links"><a href="https://github.com/fedayi67/shop-data-assistant">Code and demo app</a></div>
+<details class="tech"><summary>Results and method</summary>
+<p>Type a question in plain English and get the answer, with the database query (SQL) behind it. If the assistant doesn't understand a word, it says so instead of guessing.</p>
+<p>My first version gave 9 wrong answers to 29 test questions, so I redesigned it. The new one gave none on 33 fresh questions, though it declined 6 it should have answered.</p></details></div>
+<div class="fig" id="ask"><h3>Try it</h3><form id="a-form"><label for="a-q">Ask about a UK gift shop's orders, December 2010 to December 2011</label><div class="askrow"><input id="a-q" type="text" autocomplete="off" maxlength="160" value="Top 5 products in Germany in November"><button>Ask</button></div></form>
 <div class="chips" id="a-chips" role="group" aria-label="Example questions"><button type="button">Which country is our biggest market?</button><button type="button">When are we busiest during the day?</button><button type="button">Monthly revenue in France</button><button type="button">What will sales be next year?</button></div>
 <div class="answer" id="a-out" aria-live="polite"></div><details id="a-more" hidden><summary>Show the SQL behind it</summary><pre id="a-sql"></pre></details>
 <p>On 33 new test questions it answered 17 correctly, rightly declined 10 and missed 6. None got a wrong answer.</p></div></article>
 
 <article class="project"><div><h2>Do price signals cut electricity use?</h2>
-<p>A study of about 5,500 London homes. Homes used 6.2% less when prices were high, but that was below what our example scenario needed to pay for itself. We advised against a full rollout.</p>
+<h3>What it is</h3>
+<p class="intro">If electricity costs more at certain hours, do people use less of it? We studied about 5,500 homes in London to find out. They did use less, 6.2% on average, but not enough for the scheme in our example to pay for itself.</p>
 <p class="role">My part of a six-person project: finding price events, matching them to normal days, and a regression on what drives the cut. Winter was the only clear driver.</p>
-<div class="links"><a href="https://github.com/fedayi67/london-dynamic-tariff-analysis">Code and results</a></div></div>
-<div class="fig" id="power"><p class="how">Each dot is one period of high prices. Further right means homes cut their use more. Choose a season to compare.</p>
+<div class="links"><a href="https://github.com/fedayi67/london-dynamic-tariff-analysis">Code and results</a></div>
+<details class="tech"><summary>Results and method</summary>
+<p>A study of about 5,500 London homes. Homes used 6.2% less when prices were high, but that was below what our example scenario needed to pay for itself. We advised against a full rollout.</p></details></div>
+<div class="fig" id="power"><h3>Try it</h3><p class="how">Each dot is one period of high prices. Further right means homes cut their use more. Choose a season to compare.</p>
 <div class="modes" role="group" aria-label="Season"><button aria-pressed="true" data-e="2">All 63</button><button aria-pressed="false" data-e="1">October to March</button><button aria-pressed="false" data-e="0">April to September</button></div>
 <svg id="events" viewBox="0 0 520 210" role="img" aria-label="Electricity cut in each of 63 high-price periods"></svg>
 <p class="say" id="e-say" aria-live="polite"></p><p>Cut per home in kilowatts. Cuts for each period were calculated by my teammate Saniah Kayenat Chowdhury.</p></div></article>
 
 <article class="project"><div><h2>Car price prediction</h2>
-<p>I wrote logistic regression from scratch in NumPy and matched scikit-learn's results. It sorts cars into four price classes with 87% test accuracy.</p>
-<p>Each code change was tested, packaged with Docker and deployed to a university server automatically.</p>
+<h3>What it is</h3>
+<p class="intro">What is a used car worth? This model looks at details such as the brand, age and distance driven, and puts the car in one of four price classes, from budget to luxury. It gets 87 of every 100 cars right.</p>
 <p class="role">Individual coursework.</p>
-<div class="links"><a href="https://github.com/fedayi67/car-price-prediction">Code and apps</a></div></div>
-<div class="fig" id="cars"><p class="how">Pick a car, then change its age and distance to see which price class the model chooses.</p>
+<div class="links"><a href="https://github.com/fedayi67/car-price-prediction">Code and apps</a></div>
+<details class="tech"><summary>Results and method</summary>
+<p>I wrote logistic regression from scratch in NumPy and matched scikit-learn's results. It sorts cars into four price classes with 87% test accuracy.</p>
+<p>Each code change was tested, packaged with Docker and deployed to a university server automatically.</p></details></div>
+<div class="fig" id="cars"><h3>Try it</h3><p class="how">Pick a car, then change its age and distance to see which price class the model chooses.</p>
 <div class="modes" role="group" aria-label="Car"><button aria-pressed="true" data-c="Maruti Swift">Maruti Swift Dzire</button><button aria-pressed="false" data-c="Honda City">Honda City</button><button aria-pressed="false" data-c="BMW">BMW</button></div>
 <label class="slide">Age<output id="c-age-o"></output><input type="range" id="c-age" min="0" max="15" value="5"></label>
 <label class="slide">Distance driven<output id="c-km-o"></output><input type="range" id="c-km" min="0" max="20" value="6"></label>
@@ -294,7 +349,7 @@ details{margin-top:8px}summary{cursor:pointer;color:var(--teal);font-weight:600;
 <div><h2>About me</h2>
 <p>I'm studying for an MSc in Data Science and AI at the Asian Institute of Technology. Before that I built forecasting, recommendation and computer vision models for e-commerce companies. My first degree is in physics.</p>
 <p>I also teach Python and machine learning at TechPro Education, and co-wrote <a href="https://www.amazon.com/dp/B0DK446QCS">Easy Machine Learning for Everyone</a>. I write about data science on <a href="https://medium.com/@denthusiasts">Medium</a>.</p>
-<p>In 2026 I won the Most Sustainable Award at a Bangkok hackathon as a one-person team, with GreenGrain.ai, a carbon reporting tool for small rice mills.</p></div>
+<p>In 2026 I won the Most Sustainable Award at a Bangkok hackathon as a one-person team, with GreenGrain.ai, a carbon assistant for small rice mills.</p></div>
 <div><h2>Smaller projects</h2><ul>
 <li><a href="https://github.com/fedayi67/Churn-Prediction-Classification-with-ANN">Customer churn prediction</a><span>Neural network in Keras with a Streamlit app</span></li>
 <li><a href="https://github.com/fedayi67/Next-Word-Prediction-Project-of-Shakespeare-Hamlet-with-LSTM-GRU">Next word prediction</a><span>LSTM network trained on Hamlet</span></li>
@@ -376,6 +431,24 @@ const drawReviews=slider("r-in",v=>{const [,hit,all]=W_.rev[18-v],n=Math.round(h
 // Flood: the app's own answers for one house at each depth
 slider("f-in",v=>{const [d,lo,m,hi]=W_.flood[v];$("water").style.transform=`translateY(${92-Math.min(92,d*92/96)}px)`;$("f-depth").textContent=`${d} in (${Math.round(d*2.54)} cm)`;
  $("f-range").style.left=lo/2500+"%";$("f-range").style.width=(hi-lo)/2500+"%";$("f-mid").style.left=m/2500+"%";$("f-lo").textContent=usd(lo);$("f-hi").textContent=usd(hi);$("f-m").textContent=usd(m);return d+" inches"});
+// Rice mill: the calculation rules and sample mills of the KhaoWatt prototype
+const MILL={A:{t:3700,e:94400,d:1400,h:1,peak:.62,pf:.82},B:{t:3400,e:57500,d:900,h:0,peak:.35,pf:.93},C:{t:4100,e:88600,d:1200,h:1,peak:.48,pf:.84}},PEERS=[20.95,18.08,21.28,29.23,16.59,16,24.04,15.58,16.47,16.8],HUSK=[[0,"None"],[1/3,"A third of it"],[.8,"Most of it"]];
+let mill="A",ready=false;const gx=k=>20+(Math.max(12,Math.min(40,k))-12)*17;
+$("g-peers").innerHTML=`<line x1="20" x2="496" y1="34" y2="34" stroke="#b9c6cb" stroke-width="2"/>`+PEERS.map(k=>`<circle cx="${gx(k)}" cy="34" r="7" fill="#8fa1a9" fill-opacity=".6"/>`).join("")+`<g class="you"><circle cy="34" r="9" fill="#bf4417" stroke="#f6f8f8" stroke-width="2"/><text y="14" text-anchor="middle">This mill</text></g>`+[15,20,25,30,35].map(k=>`<text x="${gx(k)}" y="66" text-anchor="middle">${k}${k===15?" kWh a tonne":""}</text>`).join("");
+function millRules(t,e,d,h,m){const el=e*.5/1000,di=d*2.7/1000,tj=t*.22*HUSK[h][0]*15/1000,hu=(tj*30*28+tj*4*265)/1000,all=el+di+hu,k=e/t,tips=[];let after=e;
+ if(k>20){const sv=(k-20)*t;after-=sv;tips.push(["Service worn parts and avoid running machines empty, to reach 20 kWh a tonne",sv*4.14])}else if(k>16){const sv=(k-15.6)*t;after-=sv;tips.push(["Fine-tune the machines towards the best similar mill",sv*4.14])}
+ if(m.peak>.4)tips.push(["Mill more at night and on weekends, when power is cheaper (saves money, not carbon)",(m.peak-.4)*after*1.5]);
+ if(m.pf<.85)tips.push(["Add capacitors to avoid the utility's extra charge",null]);
+ tips.push(["Add about 200 kW of rooftop solar",Math.min(200*1300/12,.25*after)*4.14]);
+ return{el,di,hu,all,k,per:all*1000/t,below:PEERS.filter(p=>p<k).length,tips}}
+function drawMill(){if(!ready)return;const [t,e,d,h]=["g-t","g-e","g-d","g-h"].map(i=>+$(i).value),r=millRules(t,e,d,h,MILL[mill]);
+ $("g-total").textContent=r.all.toFixed(1)+" tonnes";$("g-per").textContent=r.per.toFixed(1)+" kg";[["e",r.el],["d",r.di],["h",r.hu]].forEach(([k,v])=>$("g-bar-"+k).style.width=100*v/r.all+"%");
+ $("g-peers").querySelector(".you").style.transform=`translateX(${gx(r.k)}px)`;
+ $("g-say").textContent=`This mill uses ${r.k.toFixed(1)} kWh a tonne. `+(r.below===10?"All 10 similar mills use less.":r.below===0?"None of the 10 similar mills uses less.":`${r.below} of 10 similar mills ${r.below===1?"uses":"use"} less.`)+" To save:";
+ const ul=$("g-tips");ul.textContent="";r.tips.forEach(([a,b])=>{const li=document.createElement("li"),x=document.createElement("span"),y=document.createElement("b");x.textContent=a;y.textContent=b===null?"":"฿"+(Math.round(b/100)*100).toLocaleString("en-US")+" a month";li.append(x,y);ul.append(li)})}
+const num=v=>v.toLocaleString("en-US"),millSliders=[["g-t",v=>num(v)+" tonnes"],["g-e",v=>num(v)+" kWh"],["g-d",v=>num(v)+" litres"],["g-h",v=>HUSK[v][1]]].map(([id,f])=>slider(id,v=>{drawMill();return $(id+"-o").textContent=f(v)}));
+function setMill(k,hold){mill=k;ready=false;["t","e","d","h"].forEach(p=>$("g-"+p).value=MILL[k][p]);millSliders.forEach(f=>f());ready=true;drawMill();$("g-alert").hidden=!hold;$("g-body").hidden=hold}
+pick(document.querySelectorAll("[data-g]"),b=>setMill(b.dataset.g,b.dataset.g==="C"));$("g-fix").addEventListener("click",()=>{setMill("C",false);$("g-t").focus({preventScroll:true})});setMill("A",false);
 // Photos
 $("tiles").innerHTML=W_.pics.map((p,i)=>`<i style="background-position:${i/29*100}% 0"></i>`).join("");
 slider("s-in",v=>{const cut=v===80?80.32:v,[a,b]=W_.photo[v-30];[...$("tiles").children].forEach((t,i)=>{const [c,n,ok]=W_.pics[i];t.className=c<cut?"ask":ok?"":"bad";t.title=c<cut?`Not sure: maybe ${n}, ${c}%`:`${n}, ${c}% sure`});
